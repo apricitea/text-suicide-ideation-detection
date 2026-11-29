@@ -495,6 +495,19 @@ def main(argv: list[str] | None = None) -> int:
     if sample:
         pd.DataFrame(sample).to_csv(out / "coding-sample.csv", index=False)
 
+    # A blinded sheet for a second, independent coder, so a kappa is possible
+    # without either coder seeing the other's verdicts.
+    from .failures import second_coder_packet
+
+    indices = ((results["indobert"].get("failure_taxonomy_clean") or {})
+               .get("coding_sample") or {}).get("indices") or []
+    if indices:
+        texts_by_index = {r["index"]: r["text"] for r in sample}
+        keep = [i for i in indices if i in texts_by_index]
+        second_coder_packet(
+            [texts_by_index[i] for i in keep], keep
+        ).to_csv(out / "coding-sample-second-coder.csv", index=False)
+
     split = results["split"]
     ind = results["indobert"]
     print(f"run {run_id} -> {out}")

@@ -121,6 +121,31 @@ def test_coding_sample_without_assignment_omits_proposal() -> None:
                                        "prob_positive", "text"]
 
 
+def test_second_coder_packet_is_blinded_and_linked() -> None:
+    """The second sheet must not leak the proposal, the prediction, or row order."""
+    texts = [f"aku mau bunuh diri {i}" for i in range(20)]
+    indices = list(range(20))
+    packet = F.second_coder_packet(texts, indices, sample_size=12, seed=7)
+
+    # blinded: none of the things that would anchor an independent coder
+    for forbidden in ("machine_reading", "machine_rule_proposed", "gold", "pred",
+                      "prob_positive", "kind"):
+        assert forbidden not in packet.columns
+    assert set(packet["coder_rule"]) == {""}
+    assert set(packet["coder_notes"]) == {""}
+    # linked and bounded
+    assert len(packet) == 12
+    assert packet["pair_id"].tolist() == list(range(1, 13))
+    assert packet["index"].is_unique
+    # reordered relative to the source order, so position cannot be matched
+    assert packet["index"].tolist() != sorted(packet["index"].tolist())
+
+
+def test_second_coder_packet_caps_at_pool() -> None:
+    packet = F.second_coder_packet(["a", "b", "c"], [0, 1, 2], sample_size=50)
+    assert len(packet) == 3
+
+
 def test_interval_present_and_ordered() -> None:
     texts = ["aku mau bunuh diri", "mati lampu", "novel bunuh diri", "cuaca cerah"]
     tax = _assign(texts, [1, 0, 0, 0], [0, 1, 1, 0])

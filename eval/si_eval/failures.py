@@ -527,6 +527,35 @@ def failure_taxonomy(
     }
 
 
+def second_coder_packet(
+    texts: list[str], indices, sample_size: int = 40, seed: int = 7
+) -> "pd.DataFrame":
+    """A blinded sheet for a second, independent coder.
+
+    A Cohen's kappa needs two people judging the same rows without seeing each
+    other's verdict. Two things would break that here, so neither is in this sheet:
+    the machine's own reading (the first sheet's proposal, which the second coder
+    must not be anchored on) and the model's prediction and probability (which
+    would let a coder infer what the first pass likely decided). The rows are also
+    reordered under a different seed so position cannot be matched between sheets.
+
+    ``pair_id`` links the row back to the first sheet for the agreement computation;
+    it is the only shared field.
+    """
+    import pandas as pd
+
+    rng = np.random.default_rng(seed)
+    pool = np.array(sorted(int(i) for i in indices))
+    take = int(min(sample_size, pool.size))
+    chosen = rng.permutation(pool)[:take]
+    rows = [
+        {"pair_id": int(n), "index": int(i), "text": texts[i],
+         "coder_rule": "", "coder_notes": ""}
+        for n, i in enumerate(chosen, start=1)
+    ]
+    return pd.DataFrame(rows)
+
+
 def coding_sample_frame(
     texts: list[str], y_true, y_pred, prob_positive, indices, assigned=None
 ) -> "pd.DataFrame":
