@@ -26,7 +26,7 @@ def _assign(texts: list[str], y_true, y_pred) -> dict:
         ("temanku bilang dia mau bunuh diri semalam", "third_person_or_reported"),
         ("setiap yang bernyawa akan mati, itu bunyi ayat surah itu", "religious_text"),
         ("aku gak mau mati, aku masih pengen lihat anakku besar", "explicit_negation"),
-        ("tugas numpuk deadline besok, mau bunuh diri aja wkwkwk", "figurative_or_hyperbole"),
+        ("tugas numpuk deadline besok, mau bunuh diri aja wkwkwk", "sarcasm_or_irony"),
         ("kalau ini berlanjut terus, aku pengen semuanya selesai", "implicit_or_conditional"),
         ("aku mau bunuh diri, udah gak kuat", "explicit_ideation_lexicon"),
         ("hari ini cuacanya cerah dan aku makan siang yang enak", "no_salient_cue"),

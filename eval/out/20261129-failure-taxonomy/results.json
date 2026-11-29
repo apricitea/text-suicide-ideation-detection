@@ -1093,19 +1093,33 @@
           "share_of_all_false_negatives": 0.16666666666666666,
           "p_positive_given_category": 0.10759493670886076
         },
+        "sarcasm_or_irony": {
+          "rule": "R0-figurative",
+          "side": "negative",
+          "note": "laughter or joking register around the trigger phrase",
+          "n": 55,
+          "share_of_corpus": 0.042735042735042736,
+          "errors": 3,
+          "error_rate": 0.05454545454545454,
+          "false_positives": 1,
+          "false_negatives": 2,
+          "share_of_all_false_positives": 0.029411764705882353,
+          "share_of_all_false_negatives": 0.06666666666666667,
+          "p_positive_given_category": 0.2
+        },
         "figurative_or_hyperbole": {
           "rule": "R0-figurative",
           "side": "negative",
-          "note": "exasperation or joking register around the trigger phrase",
-          "n": 66,
-          "share_of_corpus": 0.05128205128205128,
-          "errors": 2,
-          "error_rate": 0.030303030303030304,
+          "note": "exasperation or exaggeration around the trigger phrase",
+          "n": 22,
+          "share_of_corpus": 0.017094017094017096,
+          "errors": 0,
+          "error_rate": 0.0,
           "false_positives": 0,
-          "false_negatives": 2,
+          "false_negatives": 0,
           "share_of_all_false_positives": 0.0,
-          "share_of_all_false_negatives": 0.06666666666666667,
-          "p_positive_given_category": 0.18181818181818182
+          "share_of_all_false_negatives": 0.0,
+          "p_positive_given_category": 0.09090909090909091
         },
         "idiom_or_metaphor": {
           "rule": "R0-figurative",
@@ -1167,15 +1181,15 @@
           "rule": "R9-uncategorised",
           "side": "either",
           "note": "remainder: no lexical detector fired, so a reader must decide",
-          "n": 347,
-          "share_of_corpus": 0.26961926961926963,
+          "n": 345,
+          "share_of_corpus": 0.2680652680652681,
           "errors": 4,
-          "error_rate": 0.011527377521613832,
+          "error_rate": 0.011594202898550725,
           "false_positives": 3,
           "false_negatives": 1,
           "share_of_all_false_positives": 0.08823529411764706,
           "share_of_all_false_negatives": 0.03333333333333333,
-          "p_positive_given_category": 0.023054755043227664
+          "p_positive_given_category": 0.02318840579710145
         }
       },
       "exclusive": {
@@ -1187,6 +1201,7 @@
           "third_person_or_reported",
           "religious_text",
           "explicit_negation",
+          "sarcasm_or_irony",
           "figurative_or_hyperbole",
           "abbreviation_or_slang",
           "explicit_ideation_lexicon",
@@ -1396,20 +1411,20 @@
               }
             }
           },
-          "figurative_or_hyperbole": {
+          "sarcasm_or_irony": {
             "rule": "R0-figurative",
             "side": "negative",
             "priority_rank": 7,
-            "n": 41,
-            "share_of_corpus": 0.031857031857031856,
+            "n": 34,
+            "share_of_corpus": 0.02641802641802642,
             "errors": 2,
-            "error_rate": 0.04878048780487805,
+            "error_rate": 0.058823529411764705,
             "false_positives": 0,
             "false_negatives": 2,
             "share_of_all_errors": 0.03125,
             "share_of_all_false_positives": 0.0,
             "share_of_all_false_negatives": 0.06666666666666667,
-            "p_positive_given_category": 0.2926829268292683,
+            "p_positive_given_category": 0.3235294117647059,
             "shares_ci95": {
               "share_of_all_errors": {
                 "low": 0.0,
@@ -1425,10 +1440,39 @@
               }
             }
           },
+          "figurative_or_hyperbole": {
+            "rule": "R0-figurative",
+            "side": "negative",
+            "priority_rank": 8,
+            "n": 10,
+            "share_of_corpus": 0.00777000777000777,
+            "errors": 0,
+            "error_rate": 0.0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "share_of_all_errors": 0.0,
+            "share_of_all_false_positives": 0.0,
+            "share_of_all_false_negatives": 0.0,
+            "p_positive_given_category": 0.1,
+            "shares_ci95": {
+              "share_of_all_errors": {
+                "low": 0.0,
+                "high": 0.0
+              },
+              "share_of_all_false_positives": {
+                "low": 0.0,
+                "high": 0.0
+              },
+              "share_of_all_false_negatives": {
+                "low": 0.0,
+                "high": 0.0
+              }
+            }
+          },
           "abbreviation_or_slang": {
             "rule": "R1-R3",
             "side": "positive",
-            "priority_rank": 8,
+            "priority_rank": 9,
             "n": 33,
             "share_of_corpus": 0.02564102564102564,
             "errors": 2,
@@ -1457,17 +1501,17 @@
           "explicit_ideation_lexicon": {
             "rule": "R1-R3",
             "side": "positive",
-            "priority_rank": 9,
-            "n": 332,
-            "share_of_corpus": 0.257964257964258,
+            "priority_rank": 10,
+            "n": 331,
+            "share_of_corpus": 0.2571872571872572,
             "errors": 26,
-            "error_rate": 0.0783132530120482,
+            "error_rate": 0.07854984894259819,
             "false_positives": 12,
             "false_negatives": 14,
             "share_of_all_errors": 0.40625,
             "share_of_all_false_positives": 0.35294117647058826,
             "share_of_all_false_negatives": 0.4666666666666667,
-            "p_positive_given_category": 0.4608433734939759,
+            "p_positive_given_category": 0.4622356495468278,
             "shares_ci95": {
               "share_of_all_errors": {
                 "low": 0.29089442815249267,
@@ -1486,7 +1530,7 @@
           "implicit_or_conditional": {
             "rule": "R4",
             "side": "positive",
-            "priority_rank": 10,
+            "priority_rank": 11,
             "n": 24,
             "share_of_corpus": 0.018648018648018648,
             "errors": 0,
@@ -1515,17 +1559,17 @@
           "no_salient_cue": {
             "rule": "R9-uncategorised",
             "side": "either",
-            "priority_rank": 11,
-            "n": 347,
-            "share_of_corpus": 0.26961926961926963,
+            "priority_rank": 12,
+            "n": 345,
+            "share_of_corpus": 0.2680652680652681,
             "errors": 4,
-            "error_rate": 0.011527377521613832,
+            "error_rate": 0.011594202898550725,
             "false_positives": 3,
             "false_negatives": 1,
             "share_of_all_errors": 0.0625,
             "share_of_all_false_positives": 0.08823529411764706,
             "share_of_all_false_negatives": 0.03333333333333333,
-            "p_positive_given_category": 0.023054755043227664,
+            "p_positive_given_category": 0.02318840579710145,
             "shares_ci95": {
               "share_of_all_errors": {
                 "low": 0.014084507042253521,
@@ -1546,14 +1590,14 @@
       "overlap": {
         "errors_matching_more_than_one_category": 31,
         "share_of_errors": 0.484375,
-        "categories_fired_on_average": 1.640625
+        "categories_fired_on_average": 1.65625
       },
       "cue_coverage": {
         "n_positive": 259,
         "n_negative": 1028,
         "share_positive_with_explicit_cue": 0.9536679536679536,
         "share_negative_with_explicit_cue": 0.3356031128404669,
-        "share_with_any_category": 0.7303807303807304
+        "share_with_any_category": 0.7319347319347319
       },
       "coding_sample": {
         "n": 64,

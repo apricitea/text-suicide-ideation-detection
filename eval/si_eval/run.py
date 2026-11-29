@@ -20,6 +20,7 @@ from pathlib import Path
 from . import figures
 from .analysis import run_analysis
 from .data import DEFAULT_DATASET, DEFAULT_SHEET
+from .failures import BY_NAME
 import pandas as pd
 
 EVAL_ROOT = Path(__file__).resolve().parents[1]
@@ -145,6 +146,12 @@ def _report(results: dict) -> str:
         f"{ex[name]['false_negatives']} |"
         for name in tax_order
         if name in ex
+    )
+
+    prior_rows = "\n".join(
+        f"| {name.replace('_', ' ')} | {BY_NAME[name].prior_work} |"
+        for name in tax_order
+        if name in BY_NAME and BY_NAME[name].prior_work
     )
 
     def tax_total(side: str) -> int:
@@ -314,6 +321,21 @@ negatives.** The trigger vocabulary cannot separate the two classes on its own, 
 why a contextual model is needed and also why the cue list alone limits any rule-based
 alternative.
 
+Where each reading comes from — this section is not inventing categories, it is applying
+error classes the clinical-NLP literature already names:
+
+| Reading | Prior work |
+|---|---|
+{prior_rows}
+
+Two of those sources matter more than the rest. **The subject axis (author vs other) is
+the best-documented performance-relevant distinction in this literature**, appearing
+independently in three annotation schemes; here it accounts for
+{pct_of(fp_negative_side, n_fp_tax)} of the false positives. And **quotation and news are
+named and excluded by every guideline yet quantified by almost none of them** — the
+Indonesian instances below are the novel part, which is also why the numbers rest on a
+lexical proxy rather than on someone else's validated coding scheme.
+
 **These are lexical proxies for codebook rules, not human coding.** With
 {tax.get('errors', 0)} errors in total, a reading holding five of them has a share that
 could plausibly be a tenth or a third, which is why every share above carries an interval
@@ -323,6 +345,37 @@ coders is reported, this section is a hypothesis with a coverage figure attached
 result. The categories also still overlap on
 {_pct(tax.get('overlap', {}).get('share_of_errors', float('nan')))} of errors in the
 non-exclusive view, which is why that view is not used to attribute shares.
+
+**And this failure analysis is underpowered by its own field's standard.**
+{tax.get('errors', 0)} errors are available on the unseen rows, against the
+~150&ndash;300 manually coded errors that error-analysis methodology work suggests for a
+standalone analysis, double-coded on a subsample for Cohen's kappa (with &kappa; &ge; 0.67
+the usual threshold). The sampling here does at least match clinical-NLP precedent in one
+respect: about 50 errors per site stratified roughly half false positives and half false
+negatives, and this sample is {n_fp_tax} FP against {n_fn_tax} FN. Two honest options
+follow: report the intervals and say the study cannot rank the smaller readings, or draw
+the coded sample from the larger published split as well in the knowledge that those rows
+are the leaky ones.
+
+### Sources for the error classes above
+
+- Metzler et al. 2022, *JMIR* — tweet annotation scheme with joke/irony/sarcasm,
+  exaggeration, metaphor and news as distinct classes, and per-class error counts:
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC9434391/
+- Desmet &amp; Hoste 2018, *Information Sciences* — genre (journalistic vs personal) plus
+  subject = author / other / both, with cited text and fiction as first-class classes:
+  https://biblio.ugent.be/publication/5768292
+- Sawhney et al. 2018, *ACL* — binary guidelines that exclude song lyrics and add
+  "seemingly suicidal tweets" as an explicit error category:
+  https://aclanthology.org/P18-3013.pdf
+- Cusick et al. 2022 — portability study whose false-positive causes include missing
+  negation, non-patient person reference and conditional mentions:
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC9835770/
+- Qadir et al. 2026, *JMIR Mental Health* — self / other / hyperbole as three classes, and
+  the ~10-point cost of collapsing them: https://mental.jmir.org/2026/1/e76051
+- Error-analysis reporting norms (sample size, double-coding, agreement):
+  https://arxiv.org/html/2108.01182v1 and
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC11187420/
 
 ## 7. Limitations
 

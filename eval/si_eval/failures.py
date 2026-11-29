@@ -132,13 +132,23 @@ FICTION_OR_QUOTATION = re.compile(
     re.I,
 )
 
-# Restricted to registers that mark hyperbole: laughter tokens, or an emphatic
-# particle sitting on a death word. Bare intensifiers (banget, sekali) are far
-# too common in this corpus to carry the reading on their own — an earlier
-# version fired on 20% of rows and separated almost nothing.
+# Sarcasm and irony, split from hyperbole because the literature treats them as
+# separate error classes (Metzler et al. 2022 rates joke/irony/sarcasm separately
+# from exaggeration; Qadir et al. 2026 makes hyperbole its own class).
+SARCASM_OR_IRONY = re.compile(
+    r"\b(wkwk+|wkwkwk+|haha+|hehe+|xixi+|ngakak|lol|becanda|bercanda|canda|"
+    r"ironi|sarkas|sarcastic|jokes?)\b"
+    r"|\b(bener\s+nggak\s+si?h|masa\s+iya|serius\s+aja|boong\s+deh)\b",
+    re.I,
+)
+
+# Restricted to registers that mark hyperbole or exasperation: an emphatic particle
+# sitting on a death word, or a mundane trigger in the same breath. Bare
+# intensifiers (banget, sekali) are far too common in this corpus to carry the
+# reading on their own — an earlier version fired on 20% of rows and separated
+# almost nothing.
 FIGURATIVE_HYPERBOLE = re.compile(
-    r"\b(wkwk+|wkwkwk+|haha+|hehe+|xixi+|lol|ngakak)\b"
-    r"|\b(anjir|anjay|njir|njay|bangsat|kontol|goblok|mampus|parah)\b.{0,40}"
+    r"\b(anjir|anjay|njir|njay|bangsat|kontol|goblok|mampus|parah)\b.{0,40}"
     r"\b(mati|bunuh|bundir|nyawa)\b"
     r"|\b(mati|bunuh|bundir|nyawa)\b.{0,40}\b(anjir|anjay|njir|bangsat|kontol|"
     r"goblok|mampus|parah|wkwk)\b"
@@ -164,38 +174,73 @@ RELIGIOUS_TEXT = re.compile(
 
 @dataclass(frozen=True)
 class Category:
-    """One codebook-grounded reading of a post's surface form."""
+    """One codebook-grounded reading of a post's surface form.
+
+    ``prior_work`` records where the reading comes from in the literature, so the
+    section cites established error classes rather than only the corpus's own
+    codebook. Where the literature names the phenomenon but never quantifies it,
+    the field says so — that gap is the contribution.
+    """
 
     name: str
     rule: str
     side: str  # "negative" | "positive" | "either"
     pattern: re.Pattern[str]
     note: str
+    prior_work: str = ""
 
 
 CATEGORIES: tuple[Category, ...] = (
     Category("explicit_ideation_lexicon", "R1-R3", "positive", EXPLICIT_IDEATION,
-             "uses the crawl's own lexical cues for first-person ideation, plan or request"),
+             "uses the crawl's own lexical cues for first-person ideation, plan or request",
+             "codebook R1-R3, after Sawhney et al. 2018"),
     Category("implicit_or_conditional", "R4", "positive", IMPLICIT_CONDITIONAL,
-             "conditional or euphemistic form the codebook explicitly labels 1"),
+             "conditional or euphemistic form the codebook explicitly labels 1",
+             "Cusick et al. 2022 list 'conditional mentions' among their false "
+             "positives; Metzler et al. 2022 annotate hypothetical ideation"),
     Category("abbreviation_or_slang", "R1-R3", "positive", ABBREVIATIONS,
-             "ideation written in non-standard orthography (bundir, mngakhiri)"),
+             "ideation written in non-standard orthography (bundir, mngakhiri)",
+             "Indonesian-specific: code-switching and surface noise are named as an "
+             "error cause in Indonesian student-MH work, never quantified"),
     Category("news_or_reporting", "R5", "negative", NEWS_REPORTING,
-             "reports an event; the author is not the subject"),
+             "reports an event; the author is not the subject",
+             "excluded or defaulted to negative in Metzler et al. 2022 and Sawhney et "
+             "al. 2018, but never quantified as an error source"),
     Category("awareness_or_condolence", "R6", "negative", AWARENESS_CONDOLENCE,
-             "condolence, campaigning or advice to others"),
+             "condolence, campaigning or advice to others",
+             "Cusick et al. 2022 group these as 'non-patient person reference'"),
     Category("fiction_or_quotation", "R7", "negative", FICTION_OR_QUOTATION,
-             "lyrics, film/novel quotes, fan-fiction or quoted speech"),
+             "lyrics, film/novel quotes, fan-fiction or quoted speech",
+             "first-class annotation classes in Desmet & Hoste 2018 ('cited text', "
+             "'fiction'); excluded by rule in Sawhney et al. 2018; counted inside "
+             "errors only by Metzler et al. 2022"),
+    Category("sarcasm_or_irony", "R0-figurative", "negative", SARCASM_OR_IRONY,
+             "laughter or joking register around the trigger phrase",
+             "Metzler et al. 2022 report 2 of 13 non-serious misclassifications as "
+             "sarcasm; sarcasm is the leading documented cause in Indonesian work"),
     Category("figurative_or_hyperbole", "R0-figurative", "negative", FIGURATIVE_HYPERBOLE,
-             "exasperation or joking register around the trigger phrase"),
+             "exasperation or exaggeration around the trigger phrase",
+             "exaggeration is 4 of 13 non-serious errors in Metzler et al. 2022; "
+             "Qadir et al. 2026 make hyperbole a distinct third class and measure a "
+             "~10-point cost when it is collapsed into binary self-harm detection"),
     Category("idiom_or_metaphor", "R0-figurative", "negative", IDIOM_METAPHOR,
-             "death words used as idiom (mati lampu, sakit mati)"),
+             "death words used as idiom (mati lampu, sakit mati)",
+             "metaphor/polysemy is a named class in Metzler et al. 2022; the "
+             "Indonesian instances are novel"),
     Category("third_person_or_reported", "R0", "negative", THIRD_PERSON,
-             "subject of the sentence is someone else"),
+             "subject of the sentence is someone else",
+             "the best-documented axis: subject = author/other/both in Desmet & "
+             "Hoste 2018, 1st vs 3rd person in Metzler et al. 2022, self vs other in "
+             "Qadir et al. 2026; Desmet records real annotator disagreement here"),
     Category("religious_text", "R0-R6", "negative", RELIGIOUS_TEXT,
-             "scripture or religious framing about death"),
+             "scripture or religious framing about death",
+             "partly covered by Desmet's 'cited text'; the Indonesian religious "
+             "register is novel"),
     Category("explicit_negation", "R0", "negative", NEGATION,
-             "denies or rejects the ideation the trigger phrase suggests"),
+             "denies or rejects the ideation the trigger phrase suggests",
+             "Cusick et al. 2022 rank missing negation among their largest "
+             "false-positive causes; NegEx-style scope work exists for this "
+             "phenomenon specifically"),
 )
 
 
@@ -217,7 +262,8 @@ BY_NAME: dict[str, Category] = {c.name: c for c in CATEGORIES}
 #   4. a third-person subject means the author is not the person at risk
 #   5. religious framing is about mortality in general
 #   6. an explicit rejection of ideation is the author's own voice (R0)
-#   7. joking register around the trigger phrase (R0-figurative)
+#   7. joking or ironic register around the trigger phrase (R0-figurative), then
+#      hyperbole and exasperation
 #   8. then the positive readings, most specific first: non-standard orthography
 #      is a sharper observation than "used the lexicon". Among the two lexicon
 #      readings, explicit outranks implicit on purpose: a post that carries both
@@ -232,6 +278,7 @@ PRIORITY: tuple[str, ...] = (
     "third_person_or_reported",
     "religious_text",
     "explicit_negation",
+    "sarcasm_or_irony",
     "figurative_or_hyperbole",
     "abbreviation_or_slang",
     "explicit_ideation_lexicon",
