@@ -528,7 +528,7 @@ def failure_taxonomy(
 
 
 def coding_sample_frame(
-    texts: list[str], y_true, y_pred, prob_positive, indices
+    texts: list[str], y_true, y_pred, prob_positive, indices, assigned=None
 ) -> "pd.DataFrame":
     """Rows for the human coding pass. Text stays in this artifact, not in prose.
 
@@ -536,28 +536,40 @@ def coding_sample_frame(
     probability, and empty columns for the reader to fill in. Exporting is not
     optional bookkeeping: without a hand-coded sample the taxonomy above is a set
     of lexical proxies, and the paper has to say so.
+
+    ``assigned`` optionally supplies the taxonomy's exclusive reading per row, which
+    is written to ``machine_reading`` / ``machine_rule_proposed``. Those columns are
+    a **proposal for adjudication, not a code**: they come from the same regex that
+    the human pass exists to check, so they must stay in separate columns from
+    ``coder_rule``. A reviewer has to be able to see which judgements were made by a
+    person and which were suggested by the machinery being evaluated.
     """
     import pandas as pd
 
     y_true = np.asarray(y_true).astype(int)
     y_pred = np.asarray(y_pred).astype(int)
     prob_positive = np.asarray(prob_positive, dtype=float)
+    names = list(PRIORITY) + ["no_salient_cue"]
     rows = []
     for i in indices:
         kind = "FP" if y_true[i] == 0 else "FN"
-        rows.append(
-            {
-                "index": int(i),
-                "kind": kind,
-                "gold": int(y_true[i]),
-                "pred": int(y_pred[i]),
-                "prob_positive": float(prob_positive[i]),
-                "text": texts[i],
-                "coder_rule": "",
-                "coder_agrees_with_category": "",
-                "coder_notes": "",
-            }
-        )
+        row = {
+            "index": int(i),
+            "kind": kind,
+            "gold": int(y_true[i]),
+            "pred": int(y_pred[i]),
+            "prob_positive": float(prob_positive[i]),
+            "text": texts[i],
+        }
+        if assigned is not None:
+            rank = int(assigned[i])
+            name = names[rank] if rank >= 0 else "no_salient_cue"
+            row["machine_reading"] = name
+            row["machine_rule_proposed"] = BY_NAME[name].rule if name in BY_NAME else "R9-uncategorised"
+        row["coder_rule"] = ""
+        row["coder_agrees_with_category"] = ""
+        row["coder_notes"] = ""
+        rows.append(row)
     return pd.DataFrame(rows)
 
 

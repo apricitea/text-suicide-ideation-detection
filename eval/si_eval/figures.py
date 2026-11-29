@@ -171,6 +171,61 @@ def risk_coverage_figure(results: dict, path: Path) -> Path:
     return _save(fig, path)
 
 
+def failure_taxonomy_figure(results: dict, path: Path) -> Path:
+    """False positives and false negatives by codebook reading, largest first.
+
+    The table in the report carries the intervals; this figure carries the shape,
+    which is the part a reader takes away: that the misses concentrate where the cue
+    was present, and that the false positives concentrate where the author is not the
+    subject. Readings with zero errors are dropped so the axis stays readable.
+    """
+    import matplotlib.pyplot as plt
+    import numpy as np
+
+    tax = ((results.get("indobert") or {}).get("failure_taxonomy_clean") or {})
+    cats = (tax.get("exclusive") or {}).get("categories") or {}
+    order = [n for n in (tax.get("exclusive") or {}).get("priority_order", [])
+             if n in cats and cats[n]["errors"] > 0]
+    order.sort(key=lambda n: cats[n]["errors"])
+
+    if not order:
+        fig, ax = plt.subplots(figsize=(6, 2))
+        ax.text(0.5, 0.5, "no errors to attribute", ha="center", va="center", color=MUTED)
+        ax.axis("off")
+        return _save(fig, path)
+
+    fp = np.array([cats[n]["false_positives"] for n in order], dtype=float)
+    fn = np.array([cats[n]["false_negatives"] for n in order], dtype=float)
+    labels = ["%s  (%s)" % (n.replace("_", " "), cats[n]["rule"]) for n in order]
+    y = np.arange(len(order))
+
+    fig, ax = plt.subplots(figsize=(8.2, max(2.6, 0.42 * len(order) + 1.4)))
+    ax.barh(y, fp, color=RED, label="false positive", height=0.62)
+    ax.barh(y, fn, left=fp, color=BLUE, label="false negative", height=0.62)
+    for i, (a, b) in enumerate(zip(fp, fn)):
+        ax.text(a + b + 0.25, i, "%d" % int(a + b), va="center", ha="left",
+                fontsize=8.5, color=MUTED)
+
+    ax.set_yticks(y)
+    ax.set_yticklabels(labels, fontsize=9, color=INK)
+    ax.set_xlabel("errors on the unseen validation rows", fontsize=9.5, color=INK)
+    ax.set_title("How the errors are wrong, by codebook reading",
+                 fontsize=11.5, color=INK, loc="left", pad=12)
+    ax.xaxis.grid(True, color=GRID, linewidth=0.8)
+    ax.set_axisbelow(True)
+    for side in ("top", "right", "left"):
+        ax.spines[side].set_visible(False)
+    ax.spines["bottom"].set_color(GRID)
+    ax.tick_params(colors=MUTED, labelsize=9, length=0)
+    ax.legend(frameon=False, fontsize=9, labelcolor=MUTED, loc="lower right")
+    ax.set_xlim(0, float((fp + fn).max()) * 1.18)
+    fig.text(0.01, 0.005,
+             "Readings overlap in the non-exclusive view; these are first-match-wins "
+             "assignments. Lexical proxies, not human coding.",
+             fontsize=7.6, color=MUTED)
+    return _save(fig, path)
+
+
 def error_bucket_figure(results: dict, path: Path) -> Path:
     buckets = results["indobert"]["error_buckets_clean"]
     names = [k for k in buckets if k != "all rows"]

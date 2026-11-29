@@ -98,6 +98,29 @@ def test_deterministic() -> None:
     assert json.dumps(a, sort_keys=True) == json.dumps(b, sort_keys=True)
 
 
+def test_coding_sample_proposal_columns_stay_separate() -> None:
+    """The machine proposal must never land in the human coder columns."""
+    texts = ["aku mau bunuh diri", "mati lampu", "novel bunuh diri"]
+    y_true = np.array([1, 0, 0])
+    y_pred = np.array([0, 1, 1])
+    assigned = F.exclusive_assignment(texts)
+    frame = F.coding_sample_frame(texts, y_true, y_pred, [0.2, 0.7, 0.6],
+                                  [0, 1, 2], assigned=assigned)
+    assert set(frame["coder_rule"]) == {""}
+    assert set(frame["coder_notes"]) == {""}
+    assert set(frame["coder_agrees_with_category"]) == {""}
+    assert frame["machine_reading"].notna().all()
+    assert frame["machine_rule_proposed"].notna().all()
+    assert "explicit_ideation_lexicon" in set(frame["machine_reading"])
+
+
+def test_coding_sample_without_assignment_omits_proposal() -> None:
+    frame = F.coding_sample_frame(["aku mau bunuh diri"], [1], [0], [0.1], [0])
+    assert "machine_reading" not in frame.columns
+    assert list(frame.columns)[:6] == ["index", "kind", "gold", "pred",
+                                       "prob_positive", "text"]
+
+
 def test_interval_present_and_ordered() -> None:
     texts = ["aku mau bunuh diri", "mati lampu", "novel bunuh diri", "cuaca cerah"]
     tax = _assign(texts, [1, 0, 0, 0], [0, 1, 1, 0])

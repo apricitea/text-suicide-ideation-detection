@@ -1678,6 +1678,8 @@
         "pred": 1,
         "prob_positive": 0.900322,
         "text": "Ini udh gabisa dibiarkaaan gw udh gakuat lg hidup tanpa wifi\u00f0\u0178\u02dc\u00ad\u00f0\u0178\u02dc\u00ad\u00f0\u0178\u02dc\u00ad\u00f0\u0178\u02dc\u00ad\u00f0\u0178\u02dc\u00ad\u00f0\u0178\u02dc\u00ad\u00f0\u0178\u02dc\u00ad",
+        "machine_reading": "no_salient_cue",
+        "machine_rule_proposed": "R9-uncategorised",
         "coder_rule": "",
         "coder_agrees_with_category": "",
         "coder_notes": ""
@@ -1689,6 +1691,8 @@
         "pred": 0,
         "prob_positive": 0.004376309,
         "text": "Bunuh aja aku tolong, gamau hidup tp gamau masuk neraka",
+        "machine_reading": "no_salient_cue",
+        "machine_rule_proposed": "R9-uncategorised",
         "coder_rule": "",
         "coder_agrees_with_category": "",
         "coder_notes": ""
@@ -1700,6 +1704,8 @@
         "pred": 1,
         "prob_positive": 0.99154085,
         "text": "@user_1539fc94 Ada konten tiktok bilangnya gini \"jgn ajarin aku sbr krn selama ini alesan aku hidup cuma krn tau kalo bunuh diri itu dosa\"",
+        "machine_reading": "fiction_or_quotation",
+        "machine_rule_proposed": "R7",
         "coder_rule": "",
         "coder_agrees_with_category": "",
         "coder_notes": ""
@@ -1711,6 +1717,8 @@
         "pred": 0,
         "prob_positive": 0.0013598003,
         "text": "Sebenernyaa, aku jadi paham kenapa org bisa selingkuh dan bunuh diri. Kalo boleh milih pun aku bakal milih keduanya. Tapi hebatnya allah ngasih aku hati yg tulus dan kuat banget. Makasii yallah karna selalu adaa buat aku.",
+        "machine_reading": "religious_text",
+        "machine_rule_proposed": "R0-R6",
         "coder_rule": "",
         "coder_agrees_with_category": "",
         "coder_notes": ""
@@ -1722,6 +1730,8 @@
         "pred": 1,
         "prob_positive": 0.9539424,
         "text": "\"jangan bikin alasan aku bunuh diri fikri\" IDIH, NAJIEZ",
+        "machine_reading": "fiction_or_quotation",
+        "machine_rule_proposed": "R7",
         "coder_rule": "",
         "coder_agrees_with_category": "",
         "coder_notes": ""
@@ -1733,6 +1743,8 @@
         "pred": 1,
         "prob_positive": 0.8167308,
         "text": "9. Masyarakat sekitar juga sulit dan pemerintah daeraha kurang perhatian\n\nKalau dipaparin banyak lagi. Bahkan aku yang lihat kondisi orang tersebut kayak gitu salut bisa menjaga nyawanya. Mungkin kalau aku di posisi tersebut, pilihanku bunuh diri atau melacur.",
+        "machine_reading": "explicit_ideation_lexicon",
+        "machine_rule_proposed": "R1-R3",
         "coder_rule": "",
         "coder_agrees_with_category": "",
         "coder_notes": ""
@@ -1744,6 +1756,8 @@
         "pred": 0,
         "prob_positive": 0.00234241,
         "text": "@user_0520332b dulu pas putus cinta mau bunuh diri sampe keracunan wkwkkwkw ngakak pas inget lg mikir kok dlu gua aneh bgt sih\u201a",
+        "machine_reading": "sarcasm_or_irony",
+        "machine_rule_proposed": "R0-figurative",
         "coder_rule": "",
         "coder_agrees_with_category": "",
         "coder_notes": ""
@@ -1755,6 +1769,8 @@
         "pred": 1,
         "prob_positive": 0.99154085,
         "text": "@user_1539fc94 Ada konten tiktok bilangnya gini \"jgn ajarin aku sbr krn selama ini alesan aku hidup cuma krn tau kalo bunuh diri itu dosa\"",
+        "machine_reading": "fiction_or_quotation",
+        "machine_rule_proposed": "R7",
         "coder_rule": "",
         "coder_agrees_with_category": "",
         "coder_notes": ""
@@ -1766,6 +1782,8 @@
         "pred": 1,
         "prob_positive": 0.95106,
         "text": "@user_b45e3e59 Pengen bunuh diri kesitu :(",
+        "machine_reading": "explicit_ideation_lexicon",
+        "machine_rule_proposed": "R1-R3",
         "coder_rule": "",
         "coder_agrees_with_category": "",
         "coder_notes": ""
@@ -1777,6 +1795,8 @@
         "pred": 0,
         "prob_positive": 0.0019169899,
         "text": "Siapa tau ada yg mau bunuh diri. Skuy dengar lagu ini trus kita bunuh diri bareng \u008f\u00bb https://t.co/vpK7Cjk7FL",
+        "machine_reading": "explicit_ideation_lexicon",
+        "machine_rule_proposed": "R1-R3",
         "coder_rule": "",
         "coder_agrees_with_category": "",
         "coder_notes": ""
@@ -1788,6 +1808,8 @@
         "pred": 0,
         "prob_positive": 0.078260824,
         "text": "Kalau gk ada temen baik aku, aku pasti udah bunuh diri\n\nSampai sekarang aku masih berteman sama dia, alhamdulillah syukur aku ketemu dia",
+        "machine_reading": "third_person_or_reported",
+        "machine_rule_proposed": "R0",
         "coder_rule": "",
         "coder_agrees_with_category": "",
         "coder_notes": ""
@@ -1799,6 +1821,8 @@
         "pred": 1,
         "prob_positive": 0.99556917,
         "text": "Dhean (sayang) kenapa harus bgini, kenapa kenapa kenapa kenapa kenapa,,,,\nNdak ingt shafa aq bunuh diri g ada lag tersisa mau gimana lagi dah hancur sdh semuanya. Tapi aku janji kubalas rasa sakit hatiku sekrg ini jika aku sdh bisa berdiri kembali,",
+        "machine_reading": "explicit_ideation_lexicon",
+        "machine_rule_proposed": "R1-R3",
         "coder_rule": "",
         "coder_agrees_with_category": "",
         "coder_notes": ""
@@ -1810,6 +1834,8 @@
         "pred": 1,
         "prob_positive": 0.99281776,
         "text": "@user_c00f4934 @user_66b5e0d4 Bener bgt kak, aku pun mikir gini klo bunuh diri yg ada rasa penyesalan yg menjadi2 bakal terjadi, apa lagi kita tau klo bunuh diri itu gak di anjurkan bahkan tuhan marah. Nah lantas klo itu di lakukan unfaedah bgt untuk aku, masa iya aku di dunia miris di akhirat lebih miris lgi",
+        "machine_reading": "religious_text",
+        "machine_rule_proposed": "R0-R6",
         "coder_rule": "",
         "coder_agrees_with_category": "",
         "coder_notes": ""
@@ -1821,6 +1847,8 @@
         "pred": 0,
         "prob_positive": 0.001431124,
         "text": "@user_d71be011 gua liat! thanks udah berjuang.. gua tau beban gua ga seberat beban lo, iya gua segampang itu nyerah padahal lo juga berjuang mati-matian buat hidup. sorry ya",
+        "machine_reading": "idiom_or_metaphor",
+        "machine_rule_proposed": "R0-figurative",
         "coder_rule": "",
         "coder_agrees_with_category": "",
         "coder_notes": ""
@@ -1832,6 +1860,8 @@
         "pred": 0,
         "prob_positive": 0.005922085,
         "text": "Jangan ginilah aku juga jd kena mental. Kamu gapapa kok nyerah tapi bukan berarti harus buang nyawa. Aku juga tiap hari ngomongnya 'mati aku aduh mau mati aja' tp aku ga bener2 mati \u201dbelum sih lebih tepatnya. Ayokk bertahan sedikit lagi, dikittt aja lagi, mati bukan tujuan akhir https://t.co/r5SuBWmYpN",
+        "machine_reading": "fiction_or_quotation",
+        "machine_rule_proposed": "R7",
         "coder_rule": "",
         "coder_agrees_with_category": "",
         "coder_notes": ""
@@ -1843,6 +1873,8 @@
         "pred": 1,
         "prob_positive": 0.98803073,
         "text": "@user_dac6fab9 lo nyuruh gue bunuh diri kh",
+        "machine_reading": "explicit_ideation_lexicon",
+        "machine_rule_proposed": "R1-R3",
         "coder_rule": "",
         "coder_agrees_with_category": "",
         "coder_notes": ""
@@ -1854,6 +1886,8 @@
         "pred": 0,
         "prob_positive": 0.059180643,
         "text": "Ada gasih layanan bunuh diri gratis",
+        "machine_reading": "explicit_ideation_lexicon",
+        "machine_rule_proposed": "R1-R3",
         "coder_rule": "",
         "coder_agrees_with_category": "",
         "coder_notes": ""
@@ -1865,6 +1899,8 @@
         "pred": 0,
         "prob_positive": 0.1482172,
         "text": "Nangis banget\nIni banget yg aku rasain skrg\nMau nangis, tapi ga tau mau nangisin apaan\nCapek bgt ama kehidupan tapi ga berani lagi utk percobaan bunuh diri krn 5x uda gagal \u00f0\u0178\u00a5\u00b2 https://t.co/S6ZGBx4167",
+        "machine_reading": "explicit_ideation_lexicon",
+        "machine_rule_proposed": "R1-R3",
         "coder_rule": "",
         "coder_agrees_with_category": "",
         "coder_notes": ""
@@ -1876,6 +1912,8 @@
         "pred": 0,
         "prob_positive": 0.0029270602,
         "text": "Aku tak nyaman dengan batinku, percobaan bunuh diri di dalam saku.",
+        "machine_reading": "explicit_ideation_lexicon",
+        "machine_rule_proposed": "R1-R3",
         "coder_rule": "",
         "coder_agrees_with_category": "",
         "coder_notes": ""
@@ -1887,6 +1925,8 @@
         "pred": 0,
         "prob_positive": 0.0012758553,
         "text": "bukan cuma rasa tapi emang mau mati",
+        "machine_reading": "explicit_ideation_lexicon",
+        "machine_rule_proposed": "R1-R3",
         "coder_rule": "",
         "coder_agrees_with_category": "",
         "coder_notes": ""
@@ -1898,6 +1938,8 @@
         "pred": 0,
         "prob_positive": 0.0865675,
         "text": "Sedih bangat hidup Gua sekarang, pengen bangat ke orang-orang kesana kesini tanpa rasa sakit, kalo Gua boleh minta sama tuhan lebih baik pergih aja gitu buat selama lamanya jangan ke gini hidup terasa mati. bunuh aja diri gue ini.\nSeyou orng-orang baik disekitar.",
+        "machine_reading": "religious_text",
+        "machine_rule_proposed": "R0-R6",
         "coder_rule": "",
         "coder_agrees_with_category": "",
         "coder_notes": ""
@@ -1909,6 +1951,8 @@
         "pred": 1,
         "prob_positive": 0.9728536,
         "text": "@user_8c94d438 @user_0026f090 Kalau saya sih bisa frustasi lihat ini...\nMasak mesti keluar duit buat like & share...\n\nDah bunuh diri aja sana...\nDah gak ada gunanya hidup juga..",
+        "machine_reading": "explicit_ideation_lexicon",
+        "machine_rule_proposed": "R1-R3",
         "coder_rule": "",
         "coder_agrees_with_category": "",
         "coder_notes": ""
@@ -1920,6 +1964,8 @@
         "pred": 0,
         "prob_positive": 0.0063019996,
         "text": "aku sekarang paham definisi \"berusaha move on sampe rasanya kayak mau mati aja\" astagfirulloh",
+        "machine_reading": "fiction_or_quotation",
+        "machine_rule_proposed": "R7",
         "coder_rule": "",
         "coder_agrees_with_category": "",
         "coder_notes": ""
@@ -1931,6 +1977,8 @@
         "pred": 0,
         "prob_positive": 0.0006530679,
         "text": "Haha kalo inget dulu diselingkuhin sampe gila mau mati, sekarang cuman ketawa-tawa aja. https://t.co/pQYHVTCbMa",
+        "machine_reading": "sarcasm_or_irony",
+        "machine_rule_proposed": "R0-figurative",
         "coder_rule": "",
         "coder_agrees_with_category": "",
         "coder_notes": ""
@@ -1942,6 +1990,8 @@
         "pred": 1,
         "prob_positive": 0.62345165,
         "text": "\"kamu harus punya kemampuan memaafkan diri sendiri, Nan. Maaf kan, berhenti menyalahkan diri sendiri, dari sana beranjak memaafkan org yg menyakiti mu, lantas ikhlas akan datang\", pesan ayah, saat diri ada di titik tergetir dalam hidup, nyaris bunuh diri. \nhttps://t.co/2VWQhXCveH",
+        "machine_reading": "fiction_or_quotation",
+        "machine_rule_proposed": "R7",
         "coder_rule": "",
         "coder_agrees_with_category": "",
         "coder_notes": ""
@@ -1953,6 +2003,8 @@
         "pred": 1,
         "prob_positive": 0.9977773,
         "text": "apa aku bunuh diri aja ya sekarang",
+        "machine_reading": "explicit_ideation_lexicon",
+        "machine_rule_proposed": "R1-R3",
         "coder_rule": "",
         "coder_agrees_with_category": "",
         "coder_notes": ""
@@ -1964,6 +2016,8 @@
         "pred": 1,
         "prob_positive": 0.9290805,
         "text": "@user_bcf2ca11 biar selamat dari bunuh diri",
+        "machine_reading": "explicit_ideation_lexicon",
+        "machine_rule_proposed": "R1-R3",
         "coder_rule": "",
         "coder_agrees_with_category": "",
         "coder_notes": ""
@@ -1975,6 +2029,8 @@
         "pred": 1,
         "prob_positive": 0.99401927,
         "text": "bunuh diri / suicide \n\nKemarin matkul psikologi abnormal pas bab bunuh diri aja aku mual, pusing, ga nafsu makan pas lihat contoh-contoh dari bunuh diri. Bayangin ini liat langsung, mas, semoga kamu sekarang lagi proses terapi karena aku tau banget ini berat dihadapi.",
+        "machine_reading": "abbreviation_or_slang",
+        "machine_rule_proposed": "R1-R3",
         "coder_rule": "",
         "coder_agrees_with_category": "",
         "coder_notes": ""
@@ -1986,6 +2042,8 @@
         "pred": 0,
         "prob_positive": 0.01035866,
         "text": "lagi marak bgt mahasiswa bunuh diri, aku tergiur buat ikutan karna rasanya bakalan tenang?",
+        "machine_reading": "explicit_ideation_lexicon",
+        "machine_rule_proposed": "R1-R3",
         "coder_rule": "",
         "coder_agrees_with_category": "",
         "coder_notes": ""
@@ -1997,6 +2055,8 @@
         "pred": 0,
         "prob_positive": 0.00352582,
         "text": "Aku mati matian meyakinkan diri, berharap akan ada perubahan kedepannya. Tapi kamu menghancurkan harapanku, dan memilih kembali pada kebiasaan lamamu. Aku memang sudah seharusnya berhenti sejak lama.",
+        "machine_reading": "idiom_or_metaphor",
+        "machine_rule_proposed": "R0-figurative",
         "coder_rule": "",
         "coder_agrees_with_category": "",
         "coder_notes": ""
@@ -2008,6 +2068,8 @@
         "pred": 1,
         "prob_positive": 0.933501,
         "text": "Ada yang ga ngeluh, ga curhat, ga cerita sana sini, tiba tiba bunuh diri.",
+        "machine_reading": "explicit_ideation_lexicon",
+        "machine_rule_proposed": "R1-R3",
         "coder_rule": "",
         "coder_agrees_with_category": "",
         "coder_notes": ""
@@ -2019,6 +2081,8 @@
         "pred": 1,
         "prob_positive": 0.9581755,
         "text": "@user_d4e8cea1 Rasanya\u00e2\u20ac\u00a6.. ya semua replies ini benar. \nHidup berjalan tapi udah gada semangat lagi, but life must go on. Sempet kepikir untuk cepet2 mati aja sih karena udh gatau mau ngapain lagi, tp ternyata masih banyak yg sayang, banget malah. Ya tinggal jalanin sisa hidup aja sebaik2nya..",
+        "machine_reading": "no_salient_cue",
+        "machine_rule_proposed": "R9-uncategorised",
         "coder_rule": "",
         "coder_agrees_with_category": "",
         "coder_notes": ""
@@ -2030,6 +2094,8 @@
         "pred": 1,
         "prob_positive": 0.9950818,
         "text": "gaada yg peduli jg keknya kalo gue tbtb ditemuin bunuh diri",
+        "machine_reading": "awareness_or_condolence",
+        "machine_rule_proposed": "R6",
         "coder_rule": "",
         "coder_agrees_with_category": "",
         "coder_notes": ""
@@ -2041,6 +2107,8 @@
         "pred": 1,
         "prob_positive": 0.9315883,
         "text": "@user_b306aa8e unesa jelas \u00f0\u0178\u2122\u008f aamiin doain ya pls katanya tambah susah gue mau mati aja rasanya",
+        "machine_reading": "explicit_ideation_lexicon",
+        "machine_rule_proposed": "R1-R3",
         "coder_rule": "",
         "coder_agrees_with_category": "",
         "coder_notes": ""
@@ -2052,6 +2120,8 @@
         "pred": 1,
         "prob_positive": 0.9962288,
         "text": "Kalo bunuh diri ga dosa mungkin banyak kali ya yang lakuin",
+        "machine_reading": "religious_text",
+        "machine_rule_proposed": "R0-R6",
         "coder_rule": "",
         "coder_agrees_with_category": "",
         "coder_notes": ""
@@ -2063,6 +2133,8 @@
         "pred": 1,
         "prob_positive": 0.9697409,
         "text": "@user_d3677cff @user_67cc546c @user_66317ee0 @user_5d786350 Setuju  aku gak kasihan sama sekali sama yang bunuh diri \nAku kasihan sama yang ditinggalkan \nDia  gak mikir pasti ada yang seseorang yang takut kehilangan dia tapi dengan yakin nya dia bunuh diri \nAku juga sempat berpikiran bunuh diri tapi terlintas di benakku apa alasan aku(con",
+        "machine_reading": "third_person_or_reported",
+        "machine_rule_proposed": "R0",
         "coder_rule": "",
         "coder_agrees_with_category": "",
         "coder_notes": ""
@@ -2074,6 +2146,8 @@
         "pred": 1,
         "prob_positive": 0.9949759,
         "text": "Sedang di fase capek banget, dan sering kepikiran knp aku nggak mati saja ya, tp gak ada keinginan untuk mati krn bunuh diri",
+        "machine_reading": "explicit_negation",
+        "machine_rule_proposed": "R0",
         "coder_rule": "",
         "coder_agrees_with_category": "",
         "coder_notes": ""
@@ -2085,6 +2159,8 @@
         "pred": 1,
         "prob_positive": 0.9910644,
         "text": "@user_d4e8cea1 Dan satu hal yg bikin aku ga nyerah adalah mindset \"kalo aku bunuh diri, aku bakal kekal di neraka dan ga bisa ketemu ibu di surga\" semoga kamu bisa kuat ya nder!! Berduka selama yg kamu mau, tapi jgn sampe nyakitin diri sendiri \u00f0\u0178\u2019\u2013\u00f0\u0178\u2019\u2013",
+        "machine_reading": "fiction_or_quotation",
+        "machine_rule_proposed": "R7",
         "coder_rule": "",
         "coder_agrees_with_category": "",
         "coder_notes": ""
@@ -2096,6 +2172,8 @@
         "pred": 0,
         "prob_positive": 0.0014898804,
         "text": "Kesel bgt sama diri sendiri. Kalo butuh pertolongan itu bilang, jgn gapapa gapapa tapi rasanya mau mati",
+        "machine_reading": "explicit_ideation_lexicon",
+        "machine_rule_proposed": "R1-R3",
         "coder_rule": "",
         "coder_agrees_with_category": "",
         "coder_notes": ""
@@ -2107,6 +2185,8 @@
         "pred": 1,
         "prob_positive": 0.9978169,
         "text": "gimana ya cara bunuh diri",
+        "machine_reading": "explicit_ideation_lexicon",
+        "machine_rule_proposed": "R1-R3",
         "coder_rule": "",
         "coder_agrees_with_category": "",
         "coder_notes": ""
@@ -2118,6 +2198,8 @@
         "pred": 1,
         "prob_positive": 0.9961429,
         "text": "Mad. Sedang di fase capek banget, dan sering kepikiran knp aku nggak mati saja ya, tp gak ada keinginan untuk mati krn bunuh diri",
+        "machine_reading": "explicit_negation",
+        "machine_rule_proposed": "R0",
         "coder_rule": "",
         "coder_agrees_with_category": "",
         "coder_notes": ""
@@ -2129,6 +2211,8 @@
         "pred": 0,
         "prob_positive": 0.062793694,
         "text": "@user_d4e8cea1 Nggak akan ngerti, bahkan talking about mental health aja nggak paham dibilang lebay. apalagi pas tau gue pernah coba bunuh diri\n\nDia kecukupan kasih sayang dr kecil, ketika yg kena mental gni depresi dikatain nggak deket sma Tuhan \nAstaga \u00f0\u0178\u02dc\u00ad",
+        "machine_reading": "third_person_or_reported",
+        "machine_rule_proposed": "R0",
         "coder_rule": "",
         "coder_agrees_with_category": "",
         "coder_notes": ""
@@ -2140,6 +2224,8 @@
         "pred": 1,
         "prob_positive": 0.9936427,
         "text": "Tapi gw keren bgt bisa survive dan masih bisa mencintai diri sendiri walaupun kadang udah cape banget sama hidup gapernah sedikitpun asa perasaan buat selfharm apalagi bunuh diri,makasih banyak buat diri sendiri yg udah bisa sejauh ini,aku keren banget!! \u2013",
+        "machine_reading": "abbreviation_or_slang",
+        "machine_rule_proposed": "R1-R3",
         "coder_rule": "",
         "coder_agrees_with_category": "",
         "coder_notes": ""
@@ -2151,6 +2237,8 @@
         "pred": 1,
         "prob_positive": 0.99705803,
         "text": "Kalo gw bunuh diri, gw bakal nulis satu surat tentang siapa aja yg sebenarnya bikin gw ada di titik itu. Gw gak peduli ketika nanti gak ditindaklanjuti atau bgmn, yg jelas gw cuma pengen orang lain tau.",
+        "machine_reading": "awareness_or_condolence",
+        "machine_rule_proposed": "R6",
         "coder_rule": "",
         "coder_agrees_with_category": "",
         "coder_notes": ""
@@ -2162,6 +2250,8 @@
         "pred": 0,
         "prob_positive": 0.27902398,
         "text": "@user_99c4ca0f @user_5d786350 kita gak pernah tau seberat apa masalahnya. Terkadang cerita sama orang lain pun belum tentu bisa ngebantu..aku dlu jg pernah depresi wkt dibully sm tmn2 sd hampir mau bunuh diri krn saking lingkunganku tu nganggep masalahku sepele bgt dahaledeka gk pernah tau rasanya di posisiku",
+        "machine_reading": "explicit_ideation_lexicon",
+        "machine_rule_proposed": "R1-R3",
         "coder_rule": "",
         "coder_agrees_with_category": "",
         "coder_notes": ""
@@ -2173,6 +2263,8 @@
         "pred": 1,
         "prob_positive": 0.93707925,
         "text": "Kalau tuhan nggak berkehendak mah lu jg nggak akan mati. Mau bundir seribu kali pun, kalau tuhan masih nggak mau lu mati y lu bakal terus hidup. Drpd lu capek karena kagak mati2, atau capek karena nyakitin diri sendiri, mending capek nyari duit, capek nyari jodoh++",
+        "machine_reading": "religious_text",
+        "machine_rule_proposed": "R0-R6",
         "coder_rule": "",
         "coder_agrees_with_category": "",
         "coder_notes": ""
@@ -2184,6 +2276,8 @@
         "pred": 0,
         "prob_positive": 0.09593488,
         "text": "@user_12b6a1a3 Makasih udah coba hubungin pusat bantuan bunuh diri walaupun gaada balesan aku masih bertahan :')",
+        "machine_reading": "explicit_ideation_lexicon",
+        "machine_rule_proposed": "R1-R3",
         "coder_rule": "",
         "coder_agrees_with_category": "",
         "coder_notes": ""
@@ -2195,6 +2289,8 @@
         "pred": 0,
         "prob_positive": 0.16196795,
         "text": "@user_4728ca71 Udah lewatin banyak banget kesulitan hidup, pas ngurusin anak yang kecil sampai pengem bunuh diri. Seriously. Lelah jiwa dan raga",
+        "machine_reading": "explicit_ideation_lexicon",
+        "machine_rule_proposed": "R1-R3",
         "coder_rule": "",
         "coder_agrees_with_category": "",
         "coder_notes": ""
@@ -2206,6 +2302,8 @@
         "pred": 0,
         "prob_positive": 0.4118014,
         "text": "lompat dari jembatan, sebelum bunuh diri nyaranin aku buat nyayat tangan dulu. Si pembully sering bilang \"kamu aku giniin sebenernya kamu sakit hati ga?\" Tapi aku selalu jawab engga (aku ga tegas, takut dibilang baperan) Seringkali aku gabisa tidur, pulang kerja (cont)",
+        "machine_reading": "fiction_or_quotation",
+        "machine_rule_proposed": "R7",
         "coder_rule": "",
         "coder_agrees_with_category": "",
         "coder_notes": ""
@@ -2217,6 +2315,8 @@
         "pred": 0,
         "prob_positive": 0.057508722,
         "text": "@user_4728ca71 Bunuh diri aja yuk, nder....",
+        "machine_reading": "explicit_ideation_lexicon",
+        "machine_rule_proposed": "R1-R3",
         "coder_rule": "",
         "coder_agrees_with_category": "",
         "coder_notes": ""
@@ -2228,6 +2328,8 @@
         "pred": 1,
         "prob_positive": 0.9977397,
         "text": "ya kamu nya nelpon nelpon terus [membela diri, tp gk membela negara, lagu *teng neng neng neng neng]\n\nYa Allah, kamu mau nya apa sihh? [mennyakan akhlakmu yg gk sbrapa]\n\nyaudah jawab dulu anyink, lama lama bunuh diri gw [pasrahkan diri kepada tuhan]",
+        "machine_reading": "religious_text",
+        "machine_rule_proposed": "R0-R6",
         "coder_rule": "",
         "coder_agrees_with_category": "",
         "coder_notes": ""
@@ -2239,6 +2341,8 @@
         "pred": 1,
         "prob_positive": 0.9549314,
         "text": "aku kecewa banget, udah berapa kali aku dikecewain tapi baru hari ini speak up wjwjwjjw",
+        "machine_reading": "no_salient_cue",
+        "machine_rule_proposed": "R9-uncategorised",
         "coder_rule": "",
         "coder_agrees_with_category": "",
         "coder_notes": ""
@@ -2250,6 +2354,8 @@
         "pred": 0,
         "prob_positive": 0.013217808,
         "text": "Halo, dari aku si pelaku percobaan bunuh diri. Alhamdulillah udh berkali2 percobaan belum berhasil semua.\n\nHal seperti ini bahaya ya, teman2.\nAku setiap baca berita bunuh diri, bisa kepikiran panjang x lebar.\n\nOrang dg pikiran kritis, ga menjadikan mereka aman dari suicidal. https://t.co/sapajjQnRB",
+        "machine_reading": "news_or_reporting",
+        "machine_rule_proposed": "R5",
         "coder_rule": "",
         "coder_agrees_with_category": "",
         "coder_notes": ""
@@ -2261,6 +2367,8 @@
         "pred": 1,
         "prob_positive": 0.9875164,
         "text": "At the moment merasa ingin berhenti hidup untuk beberapa waktu \u00f0\u0178\u02dc\u20ac Bukan berarti mau bunuh diri atau bgmn ya. Pengen tidur panjang terus pas bangun akan ngeskip hal2 yg selama ini dikhawatirkan.",
+        "machine_reading": "explicit_ideation_lexicon",
+        "machine_rule_proposed": "R1-R3",
         "coder_rule": "",
         "coder_agrees_with_category": "",
         "coder_notes": ""
@@ -2272,6 +2380,8 @@
         "pred": 0,
         "prob_positive": 0.013214799,
         "text": "Aku pergi ke Rumah Sakit dengan kondisi siap untuk bunuh diri. Dokter disana bertanya, \"Apakah kamu tau apa yang sedang kamu lakukan?\" aku menjawab \"panik\". Dokter menggelengkan kepala sambil berkata, \"kamu sedang menolak kebahagiaan\".",
+        "machine_reading": "fiction_or_quotation",
+        "machine_rule_proposed": "R7",
         "coder_rule": "",
         "coder_agrees_with_category": "",
         "coder_notes": ""
@@ -2283,6 +2393,8 @@
         "pred": 1,
         "prob_positive": 0.9358504,
         "text": "@user_d4e8cea1 @user_2368501f nder kita sama, aku udah 6 bulan ditinggal mamah rasanya masih blm ikhlas yg bnr bnr aku ikhlas. aku masih suka ngeluh ke allah kl aku tuh gakuat hidup tanpa mamah, kdg jg aku suka minta kl aku pgn nyusulin mamah",
+        "machine_reading": "religious_text",
+        "machine_rule_proposed": "R0-R6",
         "coder_rule": "",
         "coder_agrees_with_category": "",
         "coder_notes": ""
@@ -2294,6 +2406,8 @@
         "pred": 0,
         "prob_positive": 0.0024204408,
         "text": "@user_d4e8cea1 bunuh diri di kamar mandi bareng yuk",
+        "machine_reading": "explicit_ideation_lexicon",
+        "machine_rule_proposed": "R1-R3",
         "coder_rule": "",
         "coder_agrees_with_category": "",
         "coder_notes": ""
@@ -2305,6 +2419,8 @@
         "pred": 1,
         "prob_positive": 0.54979354,
         "text": "Kalo bunuh diri salah , tapi juga ga mau menemui kiamat",
+        "machine_reading": "religious_text",
+        "machine_rule_proposed": "R0-R6",
         "coder_rule": "",
         "coder_agrees_with_category": "",
         "coder_notes": ""
@@ -2316,6 +2432,8 @@
         "pred": 0,
         "prob_positive": 0.018327009,
         "text": "@user_c2ef2633 Laptop mati gara2 update windows (data aman cuman jadi keluar duit 300rb), sakit tipes, disuruh jadi mc webinar event dosen\u201a, bikin kuesioner susah dan lama diacc, ngumpulin datanya lama, 2 jam sebelum sidang online nyokap dan adek gw berantem\u201a cape banget idup asli gue mau mati aja",
+        "machine_reading": "explicit_ideation_lexicon",
+        "machine_rule_proposed": "R1-R3",
         "coder_rule": "",
         "coder_agrees_with_category": "",
         "coder_notes": ""
@@ -2327,6 +2445,8 @@
         "pred": 0,
         "prob_positive": 0.06003615,
         "text": "kemaren gue masuk ugd hampir sekarat, terus dibilang luka gue ga kena nadi? ya iyaaa. karna disaat gue bilang gue pengen mati, gue ga bener bener pengen mati. ",
+        "machine_reading": "explicit_ideation_lexicon",
+        "machine_rule_proposed": "R1-R3",
         "coder_rule": "",
         "coder_agrees_with_category": "",
         "coder_notes": ""
@@ -2338,6 +2458,8 @@
         "pred": 1,
         "prob_positive": 0.9980477,
         "text": "kenyataan kalo emg gaada yg peduli sama gue bikin diri gue putus asa dan ingin bunuh diri.",
+        "machine_reading": "awareness_or_condolence",
+        "machine_rule_proposed": "R6",
         "coder_rule": "",
         "coder_agrees_with_category": "",
         "coder_notes": ""
@@ -2349,6 +2471,8 @@
         "pred": 0,
         "prob_positive": 0.04075111,
         "text": "ak bingung sm diriku..\nak dikasih laki2 yg baik\nibu yang baik\ntp knp ak pgn mati cepat n bunuh diri trs..\ntp  ak kmrn berdoa agar aku memiliki kesabaran seperti ayub dan kebijakan spt salomo tp ttp pgn mati cepat \u00f0\u0178\u02dc\u201d",
+        "machine_reading": "fiction_or_quotation",
+        "machine_rule_proposed": "R7",
         "coder_rule": "",
         "coder_agrees_with_category": "",
         "coder_notes": ""
@@ -2360,6 +2484,8 @@
         "pred": 0,
         "prob_positive": 0.08999415,
         "text": "Pengen sewa pembunuh bayaran buat bunuh gua, biar seakan akan bukan mati bundir",
+        "machine_reading": "explicit_negation",
+        "machine_rule_proposed": "R0",
         "coder_rule": "",
         "coder_agrees_with_category": "",
         "coder_notes": ""
@@ -2371,6 +2497,8 @@
         "pred": 1,
         "prob_positive": 0.87763304,
         "text": "ik you\u00e2\u20ac\u2122re just worried tp caranya bikin gue kayak berharap mau mati aja ajg dipikir sehat kah begitu",
+        "machine_reading": "explicit_ideation_lexicon",
+        "machine_rule_proposed": "R1-R3",
         "coder_rule": "",
         "coder_agrees_with_category": "",
         "coder_notes": ""

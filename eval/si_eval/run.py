@@ -340,9 +340,16 @@ lexical proxy rather than on someone else's validated coding scheme.
 {tax.get('errors', 0)} errors in total, a reading holding five of them has a share that
 could plausibly be a tenth or a third, which is why every share above carries an interval
 bootstrapped over rows. `coding-sample.csv` in this run directory holds {sample_n} sampled
-errors with empty coding columns; until a reader has filled those in and agreement between
-coders is reported, this section is a hypothesis with a coverage figure attached, not a
-result. The categories also still overlap on
+errors. It carries a **machine proposal** in two clearly separate columns
+(`machine_reading`, `machine_rule_proposed`) and three empty human columns
+(`coder_rule`, `coder_agrees_with_category`, `coder_notes`). The proposal is generated
+by the same regex the human pass exists to check, so it is not a code and must never be
+read as one — a reviewer has to be able to tell which judgements a person made from
+which the machinery suggested. Until the human columns are filled and agreement between
+two coders is reported, this section is a hypothesis with a coverage figure attached,
+not a result. Note also that a Cohen's kappa requires a second, independent coder: if
+none is available, the paper must say that only single-coder adjudication exists rather
+than report an agreement statistic it does not have. The categories also still overlap on
 {_pct(tax.get('overlap', {}).get('share_of_errors', float('nan')))} of errors in the
 non-exclusive view, which is why that view is not used to attribute shares.
 
@@ -455,6 +462,7 @@ def main(argv: list[str] | None = None) -> int:
         "calibration": figures.calibration_figure(results, out / "fig_calibration.png"),
         "risk_coverage": figures.risk_coverage_figure(results, out / "fig_risk_coverage.png"),
         "errors": figures.error_bucket_figure(results, out / "fig_error_buckets.png"),
+        "failures": figures.failure_taxonomy_figure(results, out / "fig_failure_taxonomy.png"),
     }
 
     manifest = {

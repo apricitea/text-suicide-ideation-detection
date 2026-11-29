@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 
 from .baselines import Baseline, all_baselines
-from .failures import coding_sample_frame, failure_taxonomy
+from .failures import coding_sample_frame, exclusive_assignment, failure_taxonomy
 from .data import (
     DEFAULT_DATASET,
     Split,
@@ -235,6 +235,7 @@ def run_analysis(
         indobert_clean_pred,
         indobert_clean_prob,
         taxonomy_clean["coding_sample"]["indices"],
+        assigned=exclusive_assignment(clean_text),
     ).to_dict("records")
 
     results = {
