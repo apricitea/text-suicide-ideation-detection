@@ -42,6 +42,7 @@ import numpy as np
 
 if TYPE_CHECKING:  # imported lazily in coding_sample_frame; only needed for typing
     import pandas as pd
+    from collections.abc import Mapping, Sequence
 
 ABBREVIATIONS = re.compile(
     r"\b(bundir|bundiri|bundirr|bunuhdiri|mngakhiri|ngakhirin|akhirin|"
@@ -528,7 +529,10 @@ def failure_taxonomy(
 
 
 def second_coder_packet(
-    texts: list[str], indices, sample_size: int = 40, seed: int = 7
+    texts_by_index: "Mapping[int, str] | Sequence[str]",
+    indices,
+    sample_size: int = 40,
+    seed: int = 7,
 ) -> "pd.DataFrame":
     """A blinded sheet for a second, independent coder.
 
@@ -541,6 +545,12 @@ def second_coder_packet(
 
     ``pair_id`` links the row back to the first sheet for the agreement computation;
     it is the only shared field.
+
+    ``texts_by_index`` is a **mapping from row position to text**, not a packed list:
+    ``indices`` are positions in the full validation set (0..n-1), so a caller that
+    passes only the sampled rows makes every lookup miss. Accepting a list whose
+    length happens to exceed the largest index also works, but that is an accident,
+    not the contract.
     """
     import pandas as pd
 
@@ -549,7 +559,7 @@ def second_coder_packet(
     take = int(min(sample_size, pool.size))
     chosen = rng.permutation(pool)[:take]
     rows = [
-        {"pair_id": int(n), "index": int(i), "text": texts[i],
+        {"pair_id": int(n), "index": int(i), "text": texts_by_index[int(i)],
          "coder_rule": "", "coder_notes": ""}
         for n, i in enumerate(chosen, start=1)
     ]

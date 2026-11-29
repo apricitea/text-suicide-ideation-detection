@@ -146,6 +146,23 @@ def test_second_coder_packet_caps_at_pool() -> None:
     assert len(packet) == 3
 
 
+def test_second_coder_packet_survives_sparse_indices() -> None:
+    """Row positions are offsets into the whole validation set, not 0..n-1.
+
+    This is the bug that shipped: the caller hands over only the sampled rows, so a
+    packed list makes every lookup miss for any index beyond its length. The contract
+    is a mapping.
+    """
+    mapping = {1000: "aku mau bunuh diri", 1001: "mati lampu", 1002: "novel itu"}
+    packet = F.second_coder_packet(mapping, [1000, 1001, 1002], sample_size=2, seed=1)
+    assert len(packet) == 2
+    assert set(packet["index"]) <= {1000, 1001, 1002}
+    assert packet["text"].notna().all()
+    # a packed list under sparse indices must fail loudly rather than mislabel rows
+    with pytest.raises(IndexError):
+        F.second_coder_packet(["only-one"], [1000])
+
+
 def test_interval_present_and_ordered() -> None:
     texts = ["aku mau bunuh diri", "mati lampu", "novel bunuh diri", "cuaca cerah"]
     tax = _assign(texts, [1, 0, 0, 0], [0, 1, 1, 0])

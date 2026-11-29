@@ -1,6 +1,6 @@
 {
   "run_id": "20261129-failure-taxonomy",
-  "created_utc": "2026-11-29T15:20:23.792568+00:00",
+  "created_utc": "2026-11-29T15:25:24.387698+00:00",
   "dataset": {
     "path": "/home/vlain/workspaces/personal/text-suicide-ideation-detection/dataset/final_dataset.xlsx",
     "sha256": "d3fa337259d3595e317a954f48765bd675ce580d2d37ce1687b4d41bacb536de",
@@ -11,7 +11,7 @@
     "sha256": "05d37ca858e92c88cd4b0f22ff6fdaac969b05e639b0ef8aee7794548eb55a09"
   },
   "git": {
-    "commit": "c77ae1308e71a5cbf7958aa56d47a0f7614d10de",
+    "commit": "5bd1f9ff2efee1930069f18333feeb2ffcae6b6a",
     "dirty": true
   },
   "config": {

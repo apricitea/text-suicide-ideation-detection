@@ -505,7 +505,7 @@ def main(argv: list[str] | None = None) -> int:
         texts_by_index = {r["index"]: r["text"] for r in sample}
         keep = [i for i in indices if i in texts_by_index]
         second_coder_packet(
-            [texts_by_index[i] for i in keep], keep
+            texts_by_index, keep
         ).to_csv(out / "coding-sample-second-coder.csv", index=False)
 
     split = results["split"]
