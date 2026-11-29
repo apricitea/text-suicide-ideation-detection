@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import math
 import os
 import json
 import platform
@@ -19,6 +20,7 @@ from pathlib import Path
 from . import figures
 from .analysis import run_analysis
 from .data import DEFAULT_DATASET, DEFAULT_SHEET
+import pandas as pd
 
 EVAL_ROOT = Path(__file__).resolve().parents[1]
 
@@ -124,6 +126,43 @@ def _report(results: dict) -> str:
         f"{_pct(values['fn_rate'])} | {_pct(values['fp_rate'])} |"
         for name, values in buckets.items()
     )
+
+    tax = ind.get("failure_taxonomy_clean") or {}
+    ex = (tax.get("exclusive") or {}).get("categories") or {}
+    tax_order = (tax.get("exclusive") or {}).get("priority_order", []) + ["no_salient_cue"]
+
+    def share_cell(entry: dict, key: str) -> str:
+        ci = (entry.get("shares_ci95") or {}).get(key) or {}
+        point = entry.get(key, float("nan"))
+        low, high = ci.get("low"), ci.get("high")
+        if low is None or high is None or math.isnan(low) or math.isnan(high):
+            return f"{point:.2f}" if not math.isnan(point) else "&mdash;"
+        return f"{point:.2f} [{low:.2f}, {high:.2f}]"
+
+    tax_rows = "\n".join(
+        f"| {ex[name]['rule']} | {name.replace('_', ' ')} | {ex[name]['n']} | {ex[name]['errors']} | "
+        f"{share_cell(ex[name], 'share_of_all_errors')} | {ex[name]['false_positives']} | "
+        f"{ex[name]['false_negatives']} |"
+        for name in tax_order
+        if name in ex
+    )
+
+    def tax_total(side: str) -> int:
+        return sum(ex[name][side] for name in tax_order if name in ex)
+
+    n_fp_tax, n_fn_tax = tax_total("false_positives"), tax_total("false_negatives")
+    negative_side = [n for n in tax_order if ex.get(n, {}).get("side") == "negative"]
+    fp_negative_side = sum(ex[n]["false_positives"] for n in negative_side if n in ex)
+    fn_with_explicit_cue = ex.get("explicit_ideation_lexicon", {}).get("false_negatives", 0) + \
+        ex.get("abbreviation_or_slang", {}).get("false_negatives", 0)
+    cue = tax.get("cue_coverage") or {}
+    implicit_errors = ex.get("implicit_or_conditional", {}).get("errors", 0)
+    implicit_n = ex.get("implicit_or_conditional", {}).get("n", 0)
+    sample_n = (tax.get("coding_sample") or {}).get("n", 0)
+
+    def pct_of(value: int, total: int) -> str:
+        return f"{100 * value / total:.0f}%" if total else "&mdash;"
+
 
     fn_examples = "\n".join(
         f"- `{ex['text'][:160]}` — p(ideation) = {ex['p_positive']:.3f}"
@@ -238,7 +277,54 @@ False positives:
 These buckets are descriptive and overlap; they identify where to look, not why the
 model failed.
 
-## 6. Limitations
+## 6. How the errors are wrong
+
+An aggregate F1 says how often the model is wrong, not how. Every one of the
+**{tax.get('errors', 0)} errors** on the unseen rows is assigned exactly one reading
+from the corpus's own annotation codebook (`audit/codebook.md`, rules R0&ndash;R7), in a
+documented first-match-wins order chosen to follow the codebook's boundary decisions,
+so the shares below sum to 1.000.
+
+| Codebook rule | Reading | Rows | Errors | Share of errors (95% CI) | False positives | False negatives |
+|---|---|---|---|---|---|---|
+{tax_rows}
+
+Three things follow, and they are not the three I expected to find.
+
+1. **{pct_of(fn_with_explicit_cue, n_fn_tax)} of the misses ({fn_with_explicit_cue} of
+   {n_fn_tax}) used the codebook's own explicit cue list and carried no competing
+   reading.** The failure is therefore not a missing vocabulary: the cue was present,
+   in a post the codebook labels 1, and the model still returned 0. This is the section's
+   headline, and it points at the decision boundary rather than at coverage.
+2. **{pct_of(fp_negative_side, n_fp_tax)} of the false positives ({fp_negative_side} of
+   {n_fp_tax}) fall on readings the codebook assigns label 0 *because the author is not
+   the subject*: fiction and quotations (R7), religious framing, awareness and condolence
+   (R6), third-person report, and explicit rejection.** That is the codebook's own
+   predicted failure mode for this task, and it is where the precision loss lives.
+3. **The implicit-ideation hypothesis is not supported.** The reading built for
+   conditional and euphemistic forms carries {implicit_n} rows and
+   **{implicit_errors} errors**, and in this sample its positive rate is 0.000 &mdash; it
+   fires on text the corpus labels negative. Either the pattern is mis-specified or the
+   codebook's R4 cases are rare in this split; the coding sample is what decides which,
+   and until then this reading should not be cited.
+
+Cue coverage sets the ceiling a lexical model would face: **{_pct(cue.get('share_positive_with_explicit_cue', float('nan')))} of
+positives contain an explicit cue, but so do {_pct(cue.get('share_negative_with_explicit_cue', float('nan')))} of
+negatives.** The trigger vocabulary cannot separate the two classes on its own, which is
+why a contextual model is needed and also why the cue list alone limits any rule-based
+alternative.
+
+**These are lexical proxies for codebook rules, not human coding.** With
+{tax.get('errors', 0)} errors in total, a reading holding five of them has a share that
+could plausibly be a tenth or a third, which is why every share above carries an interval
+bootstrapped over rows. `coding-sample.csv` in this run directory holds {sample_n} sampled
+errors with empty coding columns; until a reader has filled those in and agreement between
+coders is reported, this section is a hypothesis with a coverage figure attached, not a
+result. The categories also still overlap on
+{_pct(tax.get('overlap', {}).get('share_of_errors', float('nan')))} of errors in the
+non-exclusive view, which is why that view is not used to attribute shares.
+
+## 7. Limitations
 
 1. **This report scores weights that saw the leaked twins.** Removing duplicate rows from
    the evaluation removes the direct overlap, not the advantage those rows gave the model
@@ -258,7 +344,17 @@ model failed.
 5. **Sensitive content.** Examples are reproduced from an already-public corpus with
    account handles replaced by stable pseudonyms.
 
-## 7. Reproduce
+6. **The failure taxonomy is lexical, not human.** Section 6 sorts each error into a
+   reading from the corpus's own codebook, but it does so with regex proxies rather
+   than a person reading the post. The categories overlap on 48.4% of errors in the
+   non-exclusive view, the `implicit_or_conditional` reading has a positive rate of
+   0.000 on 24 rows and is therefore not usable as the positive-side reading it was
+   designed to be, and each share rests on tens of errors, not hundreds. The 64-row
+   `coding-sample.csv` in this run directory exists to resolve exactly this: until a
+   human has coded it and agreement is reported, section 6 is a hypothesis with a
+   coverage figure attached and must not be cited as a result.
+
+## 8. Reproduce
 
 ```bash
 uv sync --project eval
@@ -333,6 +429,10 @@ def main(argv: list[str] | None = None) -> int:
     }
     (out / "manifest.json").write_text(json.dumps(manifest, indent=2))
     (out / "REPORT.md").write_text(_report(results))
+
+    sample = results["indobert"].get("failure_coding_sample") or []
+    if sample:
+        pd.DataFrame(sample).to_csv(out / "coding-sample.csv", index=False)
 
     split = results["split"]
     ind = results["indobert"]

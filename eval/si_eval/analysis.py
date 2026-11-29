@@ -9,6 +9,7 @@ import numpy as np
 import pandas as pd
 
 from .baselines import Baseline, all_baselines
+from .failures import coding_sample_frame, failure_taxonomy
 from .data import (
     DEFAULT_DATASET,
     Split,
@@ -219,6 +220,23 @@ def run_analysis(
         if y == 0 and p == 1
     ]
 
+    # --- codebook-grounded failure taxonomy ------------------------------------
+    taxonomy_clean = failure_taxonomy(
+        clean_text,
+        y_clean,
+        indobert_clean_pred,
+        sample_size=120,
+        seed=seed,
+        n_boot=0 if quick else 1000,
+    )
+    coding_sample = coding_sample_frame(
+        clean_text,
+        y_clean,
+        indobert_clean_pred,
+        indobert_clean_prob,
+        taxonomy_clean["coding_sample"]["indices"],
+    ).to_dict("records")
+
     results = {
         "dataset": {
             "path": str(dataset),
@@ -257,6 +275,14 @@ def run_analysis(
                 "positive_precision": [curves["positive_precision"][i] for i in sample_idx],
             },
             "error_buckets_clean": error_buckets(clean_text, y_clean, indobert_clean_pred),
+            "failure_taxonomy_clean": taxonomy_clean,
+            "failure_coding_sample": coding_sample,
+            "failure_coding_sample_note": (
+                "One row per sampled error, carrying the text, for the human coding "
+                "pass that the taxonomy requires before it can be reported as a "
+                "finding. Text lives here and in coding-sample.csv; it is not "
+                "reproduced in prose."
+            ),
             "n_false_negatives_clean": len(fn_idx),
             "n_false_positives_clean": len(fp_idx),
             "false_negative_examples": [
